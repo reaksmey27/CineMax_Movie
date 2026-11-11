@@ -73,6 +73,13 @@ export default function useNavSearch() {
     inputRef.current?.focus();
   };
 
+  // ─── Actions: remember a searched keyword ─────────────────────────────────────
+
+  const recordSearch = () => {
+    setQuery(trimmed);
+    setActiveIndex(-1);
+  };
+
   // ─── Render: search input & results dropdown ──────────────────────────────────
 
   return {
@@ -95,5 +102,6 @@ export default function useNavSearch() {
     selectMovie,
     retry,
     navigate,
+    recordSearch,
   };
 }

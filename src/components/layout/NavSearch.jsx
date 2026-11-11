@@ -27,6 +27,7 @@ export default function NavSearch({ onOpen }) {
     selectMovie,
     retry,
     navigate,
+    recordSearch,
   } = useNavSearch();
 
   return (
@@ -64,6 +65,7 @@ export default function NavSearch({ onOpen }) {
           if (isComposing || !trimmed) return;
           setOpen(false);
           inputRef.current?.blur();
+          recordSearch(trimmed);
           navigate(`/movies?q=${encodeURIComponent(trimmed)}`);
         }}
       >

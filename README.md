@@ -163,7 +163,7 @@ Firestore uses a persistent browser cache when the browser supports it, so signe
 | Watchlist         | Firestore, `watchlists/{uid}`                    | Account-scoped, with real-time updates while signed in                                            |
 | Notifications     | Firestore, `notifications/{uid}/history/{id}`    | Account-scoped, real-time history while signed in; local history while signed out; latest 50 kept |
 | Profile overrides | Browser `localStorage`, `movie_user_profiles`    | Stored per user ID; username updates also attempt to update the Firebase display name             |
-| Search history    | Browser `localStorage`, `cinemax-search-history` | Recent searches from the Movies page                                                              |
+| Search history    | Browser `localStorage`, `cinemax-search-history` | Recent searches from the Movies page and the navbar search                                                    |
 
 The profile photo comes from the signed-in account when available; otherwise the UI shows an initial. Email is read-only in the profile editor. Notification history created while signed in syncs between devices; signed-out history stays in this browser and is kept separate from account history. When signed in, the Notifications page offers an optional import of local history; you can also choose to keep it on this device. Only the latest 50 notifications are retained per account. Clearing browser storage removes local notification history, search history, and profile overrides, but does not delete Favorites, Watchlist, or signed-in notification history stored in Firestore.
 
