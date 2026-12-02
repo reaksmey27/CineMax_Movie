@@ -183,7 +183,7 @@ const StudioPicker = ({ selectedStudioId, onSelectStudio }) => {
       <div
         role="group"
         aria-label={t("Studios & Companies")}
-        className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3"
+        className="grid grid-cols-2 gap-3 min-[520px]:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
       >
         {STUDIOS.map((studio) => {
           const selected = selectedStudio?.id === studio.id;
@@ -201,7 +201,7 @@ const StudioPicker = ({ selectedStudioId, onSelectStudio }) => {
               aria-label={`${name} movies`}
               aria-pressed={selected}
               onClick={() => onSelectStudio(selected ? null : studio.id)}
-              className={`flex h-28 w-40 shrink-0 snap-start flex-col items-center justify-between rounded-xl border p-2 text-center font-bold text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 sm:w-44 ${
+              className={`flex h-28 w-full min-w-0 flex-col items-center justify-between rounded-xl border p-2 text-center font-bold text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 ${
                 selected
                   ? "border-purple-500 bg-purple-600/20"
                   : `border-[var(--color-border)] bg-gradient-to-br ${studio.accent} hover:border-purple-500/60`
