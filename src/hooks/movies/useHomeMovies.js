@@ -20,13 +20,26 @@ const LOADERS = {
   family: () => tmdbService.getMoviesByGenre(10751),
 };
 
+const INITIAL_SECTION_KEYS = new Set([
+  "trending",
+  "topRated",
+  "nowPlaying",
+  "action",
+  "sciFi",
+  "comedy",
+]);
+
 // ─── Helpers: empty section defaults ──────────────────────────────────────────
 
 const initialSections = () =>
   Object.fromEntries(
     Object.keys(LOADERS).map((key) => [
       key,
-      { movies: [], loading: true, error: false },
+      {
+        movies: [],
+        loading: INITIAL_SECTION_KEYS.has(key),
+        error: false,
+      },
     ]),
   );
 
@@ -67,11 +80,16 @@ const useHomeMovies = () => {
     }
   }, []);
 
+  const loadSections = useCallback(
+    (keys) => Promise.all(keys.map((key) => loadSection(key))),
+    [loadSection],
+  );
+
   // ─── Effects: load all sections on mount ──────────────────────────────────────
 
   useEffect(() => {
     mounted.current = true;
-    Object.keys(LOADERS).forEach((key) => {
+    INITIAL_SECTION_KEYS.forEach((key) => {
       void loadSection(key);
     });
     return () => {
@@ -82,7 +100,7 @@ const useHomeMovies = () => {
 
   // ─── Return: sections & per-row retry ─────────────────────────────────────────
 
-  return { sections, retrySection: loadSection };
+  return { sections, retrySection: loadSection, loadSections };
 };
 
 export default useHomeMovies;

@@ -50,9 +50,16 @@ const SectionError = ({ title, onRetry }) => {
 
 const HomePage = () => {
   const { t } = useLanguage();
-  const { sections, retrySection } = useHomeMovies();
+  const { sections, retrySection, loadSections } = useHomeMovies();
   const trending = sections.trending;
-  const [showAllGenres, setShowAllGenres] = useState(true);
+  const [showAllGenres, setShowAllGenres] = useState(false);
+
+  const toggleGenreRows = () => {
+    if (!showAllGenres) {
+      void loadSections(ROWS.slice(6).map(([key]) => key));
+    }
+    setShowAllGenres((current) => !current);
+  };
 
   // ─── Render: hero, rows & error states ────────────────────────────────────────
 
@@ -122,7 +129,7 @@ const HomePage = () => {
           <button
             type="button"
             aria-expanded={showAllGenres}
-            onClick={() => setShowAllGenres((current) => !current)}
+            onClick={toggleGenreRows}
             className="min-h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] focus-visible:outline-2 focus-visible:outline-purple-500"
           >
             {showAllGenres ? t("Show fewer genres") : t("Explore more genres")}
