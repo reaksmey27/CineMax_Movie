@@ -1,6 +1,7 @@
 import { useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { DEFAULT_DISCOVER_SORT } from "../../config/movieFilters";
+import { SEO_GENRE_BY_ID, SEO_GENRE_BY_SLUG } from "../../config/seoGenres";
 
 import { parseMovieSearchParams } from "./movieSearchParams";
 import useMovieGenres from "./useMovieGenres";
@@ -8,10 +9,20 @@ import useMovieResults from "./useMovieResults";
 
 const useMovies = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const genreSlug = pathname.match(/^\/genre\/([^/]+)\/?$/)?.[1];
+  const routeGenre = SEO_GENRE_BY_SLUG.get(genreSlug);
 
   // ─── URL State: parse filters from query string ───────────────────────────────
 
-  const filters = parseMovieSearchParams(searchParams);
+  const parsedFilters = parseMovieSearchParams(searchParams);
+  const filters = {
+    ...parsedFilters,
+    selectedGenre: parsedFilters.selectedGenre ?? routeGenre?.id ?? null,
+    collectionTitle: routeGenre?.name || parsedFilters.collectionTitle,
+    hasActiveFilters: parsedFilters.hasActiveFilters || Boolean(routeGenre),
+  };
   const {
     page,
     selectedGenre,
@@ -56,10 +67,23 @@ const useMovies = () => {
 
   const handleGenreChange = useCallback(
     (genreId) => {
+      if (routeGenre) {
+        if (genreId === null) {
+          navigate("/movies");
+          setError(null);
+          return;
+        }
+        const nextGenre = SEO_GENRE_BY_ID.get(Number(genreId));
+        navigate(
+          nextGenre ? `/genre/${nextGenre.slug}` : `/movies?genre=${genreId}`,
+        );
+        setError(null);
+        return;
+      }
       updateParams({ genre: genreId, page: 1 });
       setError(null);
     },
-    [setError, updateParams],
+    [navigate, routeGenre, setError, updateParams],
   );
 
   const handleSearch = useCallback(
@@ -119,6 +143,11 @@ const useMovies = () => {
   );
 
   const clearFilters = useCallback(() => {
+    if (routeGenre) {
+      navigate(`/genre/${routeGenre.slug}`);
+      setError(null);
+      return;
+    }
     updateParams({
       genre: null,
       year: null,
@@ -129,7 +158,7 @@ const useMovies = () => {
       page: 1,
     });
     setError(null);
-  }, [setError, updateParams]);
+  }, [navigate, routeGenre, setError, updateParams]);
 
   const handlePageChange = useCallback(
     (newPage) => {

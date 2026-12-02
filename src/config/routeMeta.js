@@ -1,5 +1,7 @@
 // ─── SEO Metadata: default titles & descriptions ──────────────────────────────
 
+import { SEO_GENRES, SEO_GENRE_BY_SLUG } from "./seoGenres.js";
+
 export const DEFAULT_TITLE =
   "CineMax Movies | Discover Trending, Upcoming, and Favorite Films";
 
@@ -16,6 +18,16 @@ export const MOVIE_DETAIL_DESCRIPTION =
   "Explore movie details, story overviews, trailers, and key information for your next pick on CineMax.";
 
 export const ROUTE_META = {
+  ...Object.fromEntries(
+    SEO_GENRES.map((genre) => [
+      `/genre/${genre.slug}`,
+      {
+        title: `${genre.name} Movies | Browse ${genre.name} Films on CineMax`,
+        description: `Explore ${genre.name.toLowerCase()} movies on CineMax. Browse popular ${genre.name.toLowerCase()} films, ratings, release years, and trailers to choose your next watch.`,
+        keywords: `${genre.name.toLowerCase()} movies, ${genre.name.toLowerCase()} films, best ${genre.name.toLowerCase()} movies`,
+      },
+    ]),
+  ),
   "/reset-password": {
     title: "Reset Password | CineMax",
     description: "Choose a new password for your CineMax account.",
@@ -106,6 +118,7 @@ export const PUBLIC_ROUTES = [
   "/upcoming",
   "/privacy",
   "/terms",
+  ...SEO_GENRES.map((genre) => `/genre/${genre.slug}`),
 ];
 
 // ─── getPageMeta: meta for a route path ───────────────────────────────────────
@@ -113,6 +126,8 @@ export const PUBLIC_ROUTES = [
 export const getPageMeta = (pathname, search = "") => {
   const path = pathname.replace(/\/+$/, "") || "/";
   const moviePage = /^\/movie\/\d+$/.test(path);
+  const genreSlug = path.match(/^\/genre\/([^/]+)$/)?.[1];
+  const genre = SEO_GENRE_BY_SLUG.get(genreSlug);
   const known = Boolean(ROUTE_META[path]) || moviePage;
   const base = moviePage
     ? {
@@ -158,6 +173,24 @@ export const getPageMeta = (pathname, search = "") => {
     if (params.get("q")) meta.title = `Search Movies | CineMax`;
     canonicalParams.sort();
     if (canonicalParams.size) meta.canonical += `?${canonicalParams}`;
+  }
+  if (genre) {
+    const hasFilters = [
+      "genre",
+      "collection",
+      "q",
+      "year",
+      "rating",
+      "country",
+      "runtime",
+      "sort",
+    ].some((key) => params.has(key));
+    if (hasFilters) meta.noindex = true;
+    const page = Number(params.get("page"));
+    if (Number.isInteger(page) && page > 1) {
+      meta.canonical += `?page=${page}`;
+      meta.title = meta.title.replace(" |", ` - Page ${page} |`);
+    }
   }
   if (path === "/register") meta.canonical = `${SITE_URL}/signup`;
   if (path === "/")

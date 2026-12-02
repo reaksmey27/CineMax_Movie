@@ -56,6 +56,10 @@
       "destination": "/seo/reset-password.html"
     },
     {
+      "source": "/genre/:slug",
+      "destination": "/seo/genre/:slug.html"
+    },
+    {
       "source": "/",
       "destination": "/index.html"
     },

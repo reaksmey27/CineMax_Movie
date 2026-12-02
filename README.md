@@ -177,6 +177,7 @@ Favorites saved in browser storage before Firestore syncing was added are not im
 | `/movies`                        | Search and filtered discovery              |
 | `/movies?collection=top-rated`   | Top-rated movies                           |
 | `/movies?collection=now-playing` | Now-playing movies                         |
+| `/genre/:slug`                  | Searchable genre landing pages, such as `/genre/action` |
 | `/trending`                      | Trending movies                            |
 | `/upcoming`                      | Upcoming movies                            |
 | `/movie/:id`                     | Movie details and playback                 |

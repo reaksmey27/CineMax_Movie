@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import {
   getPageMeta,
   getMetaTags,
@@ -74,8 +74,10 @@ export default function seoBuild() {
       for (const path of Object.keys(ROUTE_META).filter(
         (path) => path !== "/",
       )) {
+        const routeHtmlPath = resolve(outDir, `seo${path}.html`);
+        await mkdir(dirname(routeHtmlPath), { recursive: true });
         await writeFile(
-          resolve(outDir, `seo/${path.slice(1)}.html`),
+          routeHtmlPath,
           renderSeoHtml(html, getPageMeta(path)),
         );
       }

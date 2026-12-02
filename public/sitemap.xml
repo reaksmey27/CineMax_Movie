@@ -6,4 +6,15 @@
   <url><loc>https://cinemax-movie.site/upcoming</loc></url>
   <url><loc>https://cinemax-movie.site/movies?collection=top-rated</loc></url>
   <url><loc>https://cinemax-movie.site/movies?collection=now-playing</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/action</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/sci-fi</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/comedy</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/animation</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/crime</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/fantasy</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/drama</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/romance</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/horror</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/mystery</loc></url>
+  <url><loc>https://cinemax-movie.site/genre/family</loc></url>
 </urlset>

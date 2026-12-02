@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
+import { SEO_GENRES } from "./seoGenres";
 
 // ─── Lazy Routes: code-split page imports ─────────────────────────────────────
 
@@ -29,6 +30,9 @@ const BaseRoutes = ({ location }) => (
   <Routes location={location}>
     <Route path="/" element={<HomePage />} />
     <Route path="/movies" element={<MoviesPage />} />
+    {SEO_GENRES.map(({ slug }) => (
+      <Route key={slug} path={`/genre/${slug}`} element={<MoviesPage />} />
+    ))}
     <Route path="/trending" element={<TrendingPage />} />
     <Route path="/upcoming" element={<UpcomingPage />} />
     <Route path="/favorites" element={<FavoritesPage />} />
