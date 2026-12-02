@@ -61,6 +61,8 @@ export default {
   "Expand player": "Mở rộng trình phát",
   "Expand trailer player": "Mở rộng trình phát trailer",
   "Explore more genres": "Khám phá thêm thể loại",
+  "Choose a studio to explore its movies.": "Chọn một hãng phim để khám phá các bộ phim của hãng.",
+  "Studios & Companies": "Hãng phim & công ty",
   "Explore movies": "Khám phá phim",
   "Explore Movies": "Khám phá phim",
   Family: "Gia đình",

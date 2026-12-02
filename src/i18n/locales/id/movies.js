@@ -60,6 +60,8 @@ export default {
   "Expand player": "Perbesar pemutar",
   "Expand trailer player": "Perbesar pemutar cuplikan",
   "Explore more genres": "Jelajahi genre lainnya",
+  "Choose a studio to explore its movies.": "Pilih studio untuk menjelajahi film-filmnya.",
+  "Studios & Companies": "Studio & Perusahaan",
   "Explore movies": "Jelajahi film",
   "Explore Movies": "Jelajahi film",
   Family: "Keluarga",

@@ -61,6 +61,7 @@ export const tmdbService = {
         page,
         sort_by: filters.sortBy,
         with_genres: filters.genreId,
+        with_companies: filters.companyId,
         with_origin_country: filters.country,
         primary_release_year: filters.releaseYear,
         "vote_average.gte": filters.minRating,
@@ -73,6 +74,10 @@ export const tmdbService = {
 
   getMoviesByGenre: async (genreId, page = 1) => {
     return await tmdbService.discoverMovies(page, { genreId });
+  },
+
+  getMoviesByCompany: async (companyId, page = 1) => {
+    return await tmdbService.discoverMovies(page, { companyId });
   },
 
   getMovieCountries: async (id) => {

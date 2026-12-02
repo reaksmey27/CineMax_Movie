@@ -59,6 +59,8 @@ export default {
   "Expand player": "展開播放器",
   "Expand trailer player": "展開預告片播放器",
   "Explore more genres": "探索更多類型",
+  "Choose a studio to explore its movies.": "選擇一家製片公司來探索旗下電影。",
+  "Studios & Companies": "製片公司",
   "Explore movies": "探索電影",
   "Explore Movies": "探索電影",
   Family: "家庭",

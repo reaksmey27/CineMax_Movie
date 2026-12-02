@@ -60,6 +60,8 @@ export default {
   "Expand player": "プレーヤーを拡大",
   "Expand trailer player": "予告編プレーヤーを拡大",
   "Explore more genres": "他のジャンルを見る",
+  "Choose a studio to explore its movies.": "スタジオを選んで作品を探しましょう。",
+  "Studios & Companies": "スタジオ・制作会社",
   "Explore movies": "映画を探す",
   "Explore Movies": "映画を探す",
   Family: "ファミリー",

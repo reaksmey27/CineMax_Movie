@@ -63,6 +63,8 @@ export default {
   "Expand player": "Ingrandisci lettore",
   "Expand trailer player": "Ingrandisci lettore trailer",
   "Explore more genres": "Esplora altri generi",
+  "Choose a studio to explore its movies.": "Scegli uno studio per esplorare i suoi film.",
+  "Studios & Companies": "Studi e case di produzione",
   "Explore movies": "Esplora i film",
   "Explore Movies": "Esplora i film",
   Family: "Famiglia",
