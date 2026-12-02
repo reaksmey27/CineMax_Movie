@@ -62,6 +62,7 @@ export default {
   "Explore more genres": "Jelajahi genre lainnya",
   "Choose a studio to explore its movies.": "Pilih studio untuk menjelajahi film-filmnya.",
   "Studios & Companies": "Studio & Perusahaan",
+  "Top Rated": "Rating tertinggi",
   "Explore movies": "Jelajahi film",
   "Explore Movies": "Jelajahi film",
   Family: "Keluarga",

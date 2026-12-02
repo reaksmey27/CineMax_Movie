@@ -65,6 +65,7 @@ export const tmdbService = {
         with_origin_country: filters.country,
         primary_release_year: filters.releaseYear,
         "vote_average.gte": filters.minRating,
+        "vote_count.gte": filters.minVoteCount,
         "with_runtime.gte": range?.min,
         "with_runtime.lte": range?.max,
       },
@@ -78,6 +79,14 @@ export const tmdbService = {
 
   getMoviesByCompany: async (companyId, page = 1) => {
     return await tmdbService.discoverMovies(page, { companyId });
+  },
+
+  getCompanyDetails: async (companyId) => {
+    return await fetchFromTMDB(
+      `/company/${companyId}`,
+      {},
+      { ttl: LONG_CACHE_TTL },
+    );
   },
 
   getMovieCountries: async (id) => {

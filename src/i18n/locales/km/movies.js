@@ -62,6 +62,7 @@ export default {
   "Explore more genres": "ប្រភេទបន្ថែម",
   "Choose a studio to explore its movies.": "ជ្រើសរើសស្ទូឌីយោដើម្បីស្វែងរកភាពយន្តរបស់វា។",
   "Studios & Companies": "ស្ទូឌីយោ និងក្រុមហ៊ុន",
+  "Top Rated": "វាយតម្លៃខ្ពស់",
   "Explore movies": "ស្វែងរកភាពយន្ត",
   "Explore Movies": "ស្វែងរកភាពយន្ត",
   Family: "គ្រួសារ",

@@ -63,6 +63,7 @@ export default {
   "Explore more genres": "Explorer plus de genres",
   "Choose a studio to explore its movies.": "Choisissez un studio pour découvrir ses films.",
   "Studios & Companies": "Studios et sociétés",
+  "Top Rated": "Les mieux notées",
   "Explore movies": "Explorer les films",
   "Explore Movies": "Explorer les films",
   Family: "Famille",
