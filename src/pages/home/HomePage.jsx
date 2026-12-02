@@ -54,6 +54,7 @@ const HomePage = () => {
   const { sections, retrySection, loadSections } = useHomeMovies();
   const trending = sections.trending;
   const [showAllGenres, setShowAllGenres] = useState(false);
+  const [selectedStudioId, setSelectedStudioId] = useState(null);
 
   const toggleGenreRows = () => {
     if (!showAllGenres) {
@@ -94,53 +95,60 @@ const HomePage = () => {
       )}
 
       <div className="mt-8 sm:mt-12">
-        <StudioPicker />
+        <StudioPicker
+          selectedStudioId={selectedStudioId}
+          onSelectStudio={setSelectedStudioId}
+        />
       </div>
 
-      <div className="relative z-30 mt-8 space-y-10 pb-14 sm:mt-16 sm:space-y-14 sm:pb-20">
-        {(showAllGenres ? ROWS : ROWS.slice(0, 6)).map(
-          ([key, title, viewAllTo]) => {
-            const section = sections[key];
-            if (section.loading)
+      {!selectedStudioId && (
+        <div className="relative z-30 mt-8 space-y-10 pb-14 sm:mt-16 sm:space-y-14 sm:pb-20">
+          {(showAllGenres ? ROWS : ROWS.slice(0, 6)).map(
+            ([key, title, viewAllTo]) => {
+              const section = sections[key];
+              if (section.loading)
+                return (
+                  <div
+                    key={key}
+                    aria-busy="true"
+                    aria-label={t("Loading {title}", { title: t(title) })}
+                  >
+                    <MovieSliderSkeleton />
+                  </div>
+                );
+              if (section.error)
+                return (
+                  <SectionError
+                    key={key}
+                    title={t(title)}
+                    onRetry={() => retrySection(key)}
+                  />
+                );
+              if (!section.movies.length) return null;
               return (
-                <div
-                  key={key}
-                  aria-busy="true"
-                  aria-label={t("Loading {title}", { title: t(title) })}
-                >
-                  <MovieSliderSkeleton />
-                </div>
-              );
-            if (section.error)
-              return (
-                <SectionError
+                <MovieSlider
                   key={key}
                   title={t(title)}
-                  onRetry={() => retrySection(key)}
+                  movies={section.movies}
+                  viewAllTo={viewAllTo}
                 />
               );
-            if (!section.movies.length) return null;
-            return (
-              <MovieSlider
-                key={key}
-                title={t(title)}
-                movies={section.movies}
-                viewAllTo={viewAllTo}
-              />
-            );
-          },
-        )}
-        <div className="flex justify-center px-4">
-          <button
-            type="button"
-            aria-expanded={showAllGenres}
-            onClick={toggleGenreRows}
-            className="min-h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] focus-visible:outline-2 focus-visible:outline-purple-500"
-          >
-            {showAllGenres ? t("Show fewer genres") : t("Explore more genres")}
-          </button>
+            },
+          )}
+          <div className="flex justify-center px-4">
+            <button
+              type="button"
+              aria-expanded={showAllGenres}
+              onClick={toggleGenreRows}
+              className="min-h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] px-6 py-3 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] focus-visible:outline-2 focus-visible:outline-purple-500"
+            >
+              {showAllGenres
+                ? t("Show fewer genres")
+                : t("Explore more genres")}
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </main>
   );
 };

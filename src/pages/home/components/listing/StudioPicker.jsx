@@ -10,11 +10,24 @@ const STUDIOS = [
   { id: 420, name: "Marvel Studios", accent: "from-red-500/20 to-rose-500/5" },
   { id: 3, name: "Pixar", accent: "from-cyan-500/20 to-teal-500/5" },
   { id: 9993, name: "DC", accent: "from-blue-500/20 to-indigo-500/5" },
-  { id: 174, name: "Warner Bros.", accent: "from-amber-500/20 to-yellow-500/5" },
+  {
+    id: 174,
+    name: "Warner Bros.",
+    accent: "from-amber-500/20 to-yellow-500/5",
+  },
   { id: 33, name: "Universal", accent: "from-violet-500/20 to-purple-500/5" },
+  { id: 213, name: "Netflix", accent: "from-red-500/20 to-rose-500/5" },
   { id: 34, name: "Sony Pictures", accent: "from-orange-500/20 to-red-500/5" },
-  { id: 521, name: "DreamWorks Animation", accent: "from-emerald-500/20 to-green-500/5" },
-  { id: 25, name: "20th Century Fox", accent: "from-fuchsia-500/20 to-pink-500/5" },
+  {
+    id: 521,
+    name: "DreamWorks Animation",
+    accent: "from-emerald-500/20 to-green-500/5",
+  },
+  {
+    id: 25,
+    name: "20th Century Fox",
+    accent: "from-fuchsia-500/20 to-pink-500/5",
+  },
 ];
 
 const COMPANY_GENRES = [
@@ -26,26 +39,28 @@ const COMPANY_GENRES = [
   { key: "fantasy", name: "Fantasy", id: 14 },
 ];
 
-const createStudioRows = (companyId) => [
-  {
-    key: "popular",
-    filters: { sortBy: "popularity.desc" },
-  },
-  {
-    key: "top-rated",
-    filters: { sortBy: "vote_average.desc", minVoteCount: 100 },
-  },
-  ...COMPANY_GENRES.map((genre) => ({
-    key: genre.key,
-    genreName: genre.name,
-    filters: { genreId: genre.id, sortBy: "popularity.desc" },
-  })),
-].map((row) => ({ ...row, companyId }));
+const createStudioRows = (companyId) =>
+  [
+    {
+      key: "popular",
+      filters: { sortBy: "popularity.desc" },
+    },
+    {
+      key: "top-rated",
+      filters: { sortBy: "vote_average.desc", minVoteCount: 100 },
+    },
+    ...COMPANY_GENRES.map((genre) => ({
+      key: genre.key,
+      genreName: genre.name,
+      filters: { genreId: genre.id, sortBy: "popularity.desc" },
+    })),
+  ].map((row) => ({ ...row, companyId }));
 
-const StudioPicker = () => {
+const StudioPicker = ({ selectedStudioId, onSelectStudio }) => {
   const { t } = useLanguage();
   const sectionRef = useRef(null);
-  const [selectedStudio, setSelectedStudio] = useState(null);
+  const selectedStudio =
+    STUDIOS.find(({ id }) => id === selectedStudioId) || null;
   const [shouldLoadLogos, setShouldLoadLogos] = useState(false);
   const [studioDetails, setStudioDetails] = useState({});
   const [failedLogos, setFailedLogos] = useState(() => new Set());
@@ -138,12 +153,6 @@ const StudioPicker = () => {
     };
   }, [selectedStudio, retryVersion]);
 
-  const selectStudio = (studio) => {
-    setSelectedStudio((current) =>
-      current?.id === studio.id ? null : studio,
-    );
-  };
-
   const getRowTitle = (row) => {
     const name = studioDetails[selectedStudio.id]?.name || selectedStudio.name;
     if (row.key === "popular") return `${name} · ${t("Popularity")}`;
@@ -191,27 +200,36 @@ const StudioPicker = () => {
               type="button"
               aria-label={`${name} movies`}
               aria-pressed={selected}
-              onClick={() => selectStudio(studio)}
-              className={`flex min-h-20 min-w-36 snap-start items-center justify-center rounded-xl border px-4 py-3 text-center font-bold text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 sm:min-w-44 ${
+              onClick={() => onSelectStudio(selected ? null : studio.id)}
+              className={`flex h-28 w-40 shrink-0 snap-start flex-col items-center justify-between rounded-xl border p-2 text-center font-bold text-[var(--color-text)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500 sm:w-44 ${
                 selected
                   ? "border-purple-500 bg-purple-600/20"
                   : `border-[var(--color-border)] bg-gradient-to-br ${studio.accent} hover:border-purple-500/60`
               }`}
             >
-              {showLogo ? (
-                <img
-                  src={logoUrl}
-                  alt={`${name} logo`}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-12 max-w-full object-contain"
-                  onError={() =>
-                    setFailedLogos((current) => new Set(current).add(studio.id))
-                  }
-                />
-              ) : (
-                name
-              )}
+              <span className="flex h-[4.25rem] w-full items-center justify-center rounded-lg bg-white px-3 py-2">
+                {showLogo ? (
+                  <img
+                    src={logoUrl}
+                    alt={`${name} logo`}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-12 max-w-full object-contain"
+                    onError={() =>
+                      setFailedLogos((current) =>
+                        new Set(current).add(studio.id),
+                      )
+                    }
+                  />
+                ) : (
+                  <span className="text-sm font-black text-slate-900">
+                    {name}
+                  </span>
+                )}
+              </span>
+              <span className="w-full truncate text-xs font-semibold">
+                {name}
+              </span>
             </button>
           );
         })}
@@ -229,7 +247,9 @@ const StudioPicker = () => {
           className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-5"
         >
           <p className="text-sm text-[var(--color-text-muted)]">
-            {t("These movies could not load. You can keep browsing or try again.")}
+            {t(
+              "These movies could not load. You can keep browsing or try again.",
+            )}
           </p>
           <button
             type="button"
@@ -253,14 +273,14 @@ const StudioPicker = () => {
         </div>
       )}
 
-      {selectedStudio &&
-        !loading &&
-        !error &&
-        visibleRows.length === 0 && (
-          <p role="status" className="mt-4 text-sm text-[var(--color-text-muted)]">
-            {t("No Movies Found")}
-          </p>
-        )}
+      {selectedStudio && !loading && !error && visibleRows.length === 0 && (
+        <p
+          role="status"
+          className="mt-4 text-sm text-[var(--color-text-muted)]"
+        >
+          {t("No Movies Found")}
+        </p>
+      )}
     </section>
   );
 };
