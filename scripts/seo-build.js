@@ -20,7 +20,7 @@ export const renderSeoHtml = (html, meta) => {
   const cleaned = html
     .replace(/<title>[\s\S]*?<\/title>/gi, "")
     .replace(
-      /<meta\s+[^>]*(?:name|property)=["'](?:description|robots|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi,
+      /<meta\s+[^>]*(?:name|property)=["'](?:description|keywords|robots|og:[^"']+|twitter:[^"']+)["'][^>]*>/gi,
       "",
     )
     .replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "")

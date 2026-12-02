@@ -315,7 +315,7 @@ After deployment, verify direct navigation to `/movie/:id` and `/profile`, both 
 
 Deploy the `/reset-password` route before changing Firebase email settings. The page verifies the email action code with Firebase, confirms the new password, and handles expired links without storing passwords or codes in browser storage. Firebase still controls code expiry and password policy.
 
-In **Firebase Console → Authentication → Templates → Password reset → Customize action URL**, set `https://smey-dev.site/reset-password` and save. Ensure `smey-dev.site` is listed under Authentication's authorized domains. Keep the template's generated link placeholder so Firebase supplies `mode` and `oobCode`. Request a fresh reset email after saving; existing emails retain their original links. A continue URL alone does not replace Firebase's reset form.
+In **Firebase Console → Authentication → Templates → Password reset → Customize action URL**, set `https://cinemax-movie.site/reset-password` and save. Ensure `cinemax-movie.site` is listed under Authentication's authorized domains. Keep the template's generated link placeholder so Firebase supplies `mode` and `oobCode`. Request a fresh reset email after saving; existing emails retain their original links. A continue URL alone does not replace Firebase's reset form.
 
 The Vercel configuration serves the route directly with no-store and no-referrer headers. No Firestore rules or collections change. Other supported email action modes offer a link to the configured Firebase project's built-in handler.
 

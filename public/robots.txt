@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smey-dev.site/sitemap.xml
+Sitemap: https://cinemax-movie.site/sitemap.xml

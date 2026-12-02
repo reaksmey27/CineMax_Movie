@@ -6,6 +6,9 @@ export const DEFAULT_TITLE =
 export const DEFAULT_DESCRIPTION =
   "CineMax helps you discover trending movies, explore upcoming releases, browse by genre, save favorites, and build a personal watchlist in one cinematic experience.";
 
+export const DEFAULT_KEYWORDS =
+  "movie discovery, movies, trending movies, upcoming movies, movie catalog, film search, movie watchlist";
+
 export const MOVIE_DETAIL_TITLE =
   "Movie Details | Watch Trailers and Explore Films on CineMax";
 
@@ -24,21 +27,28 @@ export const ROUTE_META = {
   "/": {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
+    keywords: DEFAULT_KEYWORDS,
   },
   "/movies": {
     title: "Browse Movies | Explore the CineMax Movie Catalog",
     description:
       "Browse the CineMax movie catalog to discover films by mood, genre, and popularity before choosing your next watch.",
+    keywords:
+      "browse movies, movie catalog, search movies, films by genre, movie recommendations",
   },
   "/trending": {
     title: "Trending Movies | See What Is Popular on CineMax",
     description:
       "See which movies are trending right now on CineMax and keep up with the most popular titles movie fans are watching.",
+    keywords:
+      "trending movies, popular movies, movies trending now, popular films",
   },
   "/upcoming": {
     title: "Upcoming Movies | Find New Releases on CineMax",
     description:
       "Explore upcoming movie releases on CineMax and stay ready for the newest films heading to screens soon.",
+    keywords:
+      "upcoming movies, new movie releases, upcoming film releases, movies coming soon",
   },
   "/favorites": {
     title: "Favorite Movies | Your Saved Picks on CineMax",
@@ -87,7 +97,7 @@ export const ROUTE_META = {
   },
 };
 
-export const SITE_URL = "https://smey-dev.site";
+export const SITE_URL = "https://cinemax-movie.site";
 export const DEFAULT_IMAGE = `${SITE_URL}/images/logo.png`;
 export const PUBLIC_ROUTES = [
   "/",
@@ -105,7 +115,11 @@ export const getPageMeta = (pathname, search = "") => {
   const moviePage = /^\/movie\/\d+$/.test(path);
   const known = Boolean(ROUTE_META[path]) || moviePage;
   const base = moviePage
-    ? { title: MOVIE_DETAIL_TITLE, description: MOVIE_DETAIL_DESCRIPTION }
+    ? {
+        title: MOVIE_DETAIL_TITLE,
+        description: MOVIE_DETAIL_DESCRIPTION,
+        keywords: "movie details, movie cast, movie trailers, film information",
+      }
     : ROUTE_META[path] || {
         title: "Page not found | CineMax",
         description:
@@ -151,6 +165,7 @@ export const getPageMeta = (pathname, search = "") => {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "CineMax",
+      alternateName: "CineMax Movies",
       url: `${SITE_URL}/`,
       description: DEFAULT_DESCRIPTION,
     };
@@ -167,6 +182,16 @@ export const getMovieMeta = (movie) => {
   meta.description =
     movie.overview?.trim().replace(/\s+/g, " ").slice(0, 160) ||
     `Explore ${title} on CineMax, including movie information, genres, and available trailers.`;
+  meta.keywords = [
+    title,
+    year,
+    ...(movie.genres || []).map((genre) => genre.name),
+    "movie details",
+    "movie cast",
+    "movie trailer",
+  ]
+    .filter(Boolean)
+    .join(", ");
   const imagePath = movie.backdrop_path || movie.poster_path;
   meta.image = imagePath
     ? `https://image.tmdb.org/t/p/w780${imagePath}`
@@ -194,6 +219,7 @@ export const getMovieMeta = (movie) => {
 export const getMetaTags = (meta) =>
   [
     ["name", "description", meta.description],
+    ["name", "keywords", meta.keywords],
     [
       "name",
       "robots",

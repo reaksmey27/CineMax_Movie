@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://smey-dev.site/</loc></url>
-  <url><loc>https://smey-dev.site/movies</loc></url>
-  <url><loc>https://smey-dev.site/trending</loc></url>
-  <url><loc>https://smey-dev.site/upcoming</loc></url>
-  <url><loc>https://smey-dev.site/movies?collection=top-rated</loc></url>
-  <url><loc>https://smey-dev.site/movies?collection=now-playing</loc></url>
+  <url><loc>https://cinemax-movie.site/</loc></url>
+  <url><loc>https://cinemax-movie.site/movies</loc></url>
+  <url><loc>https://cinemax-movie.site/trending</loc></url>
+  <url><loc>https://cinemax-movie.site/upcoming</loc></url>
+  <url><loc>https://cinemax-movie.site/movies?collection=top-rated</loc></url>
+  <url><loc>https://cinemax-movie.site/movies?collection=now-playing</loc></url>
 </urlset>
