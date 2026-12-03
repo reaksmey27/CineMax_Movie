@@ -53,10 +53,10 @@ const DonationModal = ({ isOpen, onClose }) => {
         )
           handleClose();
       }}
-      className="donation-dialog fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[min(510px,calc(100vw-2.5rem))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[min(510px,calc(100vw-2rem-2px))]"
+      className="donation-dialog fixed inset-0 m-auto max-h-[75dvh] w-[min(510px,calc(100vw-3rem))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[min(510px,calc(100vw-2rem-2px))]"
     >
       <div className="w-full">
-        <header className="relative border-b border-[var(--color-border)] bg-amber-500/5 px-4 pb-3 pt-3 sm:px-5 sm:pt-4">
+        <header className="relative border-b border-[var(--color-border)] bg-amber-500/5 px-3 pb-2.5 pt-3 sm:px-5 sm:pb-3 sm:pt-4">
           <button
             ref={closeRef}
             type="button"
@@ -66,18 +66,18 @@ const DonationModal = ({ isOpen, onClose }) => {
           >
             <XMarkIcon className="h-5 w-5" />
           </button>
-          <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/10">
+          <div className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-2xl bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/10 sm:mb-2 sm:h-9 sm:w-9">
             <FaCoffee className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2
             id="donation-title"
-            className="pr-10 text-lg font-bold tracking-tight sm:text-2xl"
+            className="pr-10 text-base font-bold tracking-tight sm:text-2xl"
           >
             {t("Buy me a coffee")}
           </h2>
           <p
             id="donation-description"
-            className="mt-1.5 max-w-lg text-sm leading-relaxed text-[var(--color-text-muted)] sm:mt-2"
+            className="mt-1 max-w-lg text-xs leading-relaxed text-[var(--color-text-muted)] sm:mt-2 sm:text-sm"
           >
             {t(
               "Enjoying CineMax? Your support helps me keep building and improving it. Every coffee is appreciated.",
@@ -85,10 +85,10 @@ const DonationModal = ({ isOpen, onClose }) => {
           </p>
         </header>
 
-        <div className="px-4 py-3 sm:px-5">
-          <div className="grid items-start gap-3 sm:grid-cols-[192px_minmax(0,1fr)] sm:gap-4">
+        <div className="px-3 py-2 sm:px-5 sm:py-3">
+          <div className="grid items-start gap-2.5 sm:grid-cols-[192px_minmax(0,1fr)] sm:gap-4">
             <section aria-label={t("Scan to donate")} className="text-center">
-              <div className="mx-auto w-full max-w-[150px] overflow-hidden rounded-xl bg-white p-2 shadow-sm sm:max-w-[192px]">
+              <div className="mx-auto w-full max-w-[120px] overflow-hidden rounded-xl bg-white p-1.5 shadow-sm sm:max-w-[192px] sm:p-2">
                 <img
                   src={donationQr}
                   alt={t("Donation QR code for {name} at {bank}", {
@@ -99,10 +99,10 @@ const DonationModal = ({ isOpen, onClose }) => {
                   decoding="async"
                 />
               </div>
-              <p className="mt-2 text-sm font-semibold">
+              <p className="mt-1.5 text-xs font-semibold sm:mt-2 sm:text-sm">
                 {t("Scan with your banking app")}
               </p>
-              <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+              <p className="mt-0.5 text-[11px] text-[var(--color-text-muted)] sm:mt-1 sm:text-xs">
                 {t("Or save the QR code to your phone")}
               </p>
             </section>
