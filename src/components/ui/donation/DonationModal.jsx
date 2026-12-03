@@ -53,7 +53,7 @@ const DonationModal = ({ isOpen, onClose }) => {
         )
           handleClose();
       }}
-      className="donation-dialog fixed inset-0 m-auto max-h-[75dvh] w-[min(510px,calc(100vw-3rem))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[min(510px,calc(100vw-2rem-2px))]"
+      className="donation-dialog fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[min(510px,calc(100vw-2rem-2px))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)]"
     >
       <div className="w-full">
         <header className="relative border-b border-[var(--color-border)] bg-amber-500/5 px-3 pb-2.5 pt-3 sm:px-5 sm:pb-3 sm:pt-4">
@@ -86,9 +86,9 @@ const DonationModal = ({ isOpen, onClose }) => {
         </header>
 
         <div className="px-3 py-2 sm:px-5 sm:py-3">
-          <div className="grid items-start gap-2.5 sm:grid-cols-[192px_minmax(0,1fr)] sm:gap-4">
+          <div className="grid grid-cols-[96px_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[192px_minmax(0,1fr)] sm:gap-4">
             <section aria-label={t("Scan to donate")} className="text-center">
-              <div className="mx-auto w-full max-w-[120px] overflow-hidden rounded-xl bg-white p-1.5 shadow-sm sm:max-w-[192px] sm:p-2">
+              <div className="mx-auto w-full max-w-[88px] overflow-hidden rounded-lg bg-white p-1 shadow-sm sm:max-w-[192px] sm:rounded-xl sm:p-2">
                 <img
                   src={donationQr}
                   alt={t("Donation QR code for {name} at {bank}", {
@@ -99,10 +99,10 @@ const DonationModal = ({ isOpen, onClose }) => {
                   decoding="async"
                 />
               </div>
-              <p className="mt-1.5 text-xs font-semibold sm:mt-2 sm:text-sm">
+              <p className="mt-1 text-[10px] font-semibold leading-tight sm:mt-2 sm:text-sm sm:leading-normal">
                 {t("Scan with your banking app")}
               </p>
-              <p className="mt-0.5 text-[11px] text-[var(--color-text-muted)] sm:mt-1 sm:text-xs">
+              <p className="mt-0.5 text-[10px] leading-tight text-[var(--color-text-muted)] sm:mt-1 sm:text-xs sm:leading-normal">
                 {t("Or save the QR code to your phone")}
               </p>
             </section>
@@ -116,12 +116,12 @@ const DonationModal = ({ isOpen, onClose }) => {
                   className="h-2 w-2 rounded-full bg-amber-400"
                   aria-hidden="true"
                 />
-                <h3 className="text-sm font-semibold">{PAYMENT_INFO.bank}</h3>
-                <span className="ml-auto rounded-full bg-[var(--color-surface-2)] px-2.5 py-1 text-xs text-[var(--color-text-muted)]">
+                <h3 className="text-xs font-semibold sm:text-sm">{PAYMENT_INFO.bank}</h3>
+                <span className="ml-auto rounded-full bg-[var(--color-surface-2)] px-1.5 py-1 text-[10px] text-[var(--color-text-muted)] sm:px-2.5 sm:text-xs">
                   {t("Bank transfer")}
                 </span>
               </div>
-              <dl className="mt-2 divide-y divide-[var(--color-border)]">
+              <dl className="mt-1.5 divide-y divide-[var(--color-border)] sm:mt-2">
                 <PaymentRow
                   label={t("Account name")}
                   value={PAYMENT_INFO.name}
@@ -136,7 +136,7 @@ const DonationModal = ({ isOpen, onClose }) => {
                   onCopy={handleCopy}
                 />
               </dl>
-              <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
+              <p className="text-[10px] leading-snug text-[var(--color-text-muted)] sm:text-xs sm:leading-relaxed">
                 {t(
                   "Open your ABA app to scan the QR code or transfer using the account number above.",
                 )}
@@ -154,7 +154,7 @@ const DonationModal = ({ isOpen, onClose }) => {
           <a
             href={donationQr}
             download="cinemax-donation-qr.png"
-            className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300"
+            className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-amber-300 sm:mt-4 sm:min-h-11 sm:py-3 sm:text-sm"
           >
             <ArrowDownTrayIcon className="h-5 w-5" aria-hidden="true" />{" "}
             {t("Save QR code")}
@@ -162,13 +162,13 @@ const DonationModal = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={handleClose}
-            className="mt-2 flex min-h-11 w-full items-center justify-center rounded-xl text-sm font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-1)] hover:text-[var(--color-text)]"
+            className="mt-1 flex min-h-10 w-full items-center justify-center rounded-xl text-xs font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-1)] hover:text-[var(--color-text)] sm:mt-2 sm:min-h-11 sm:text-sm"
           >
             {t("Maybe later")}
           </button>
           <p
             lang="km"
-            className="mt-3 border-t border-[var(--color-border)] pt-3 text-center text-sm leading-relaxed text-[var(--color-text-muted)]"
+            className="mt-2 border-t border-[var(--color-border)] pt-2 text-center text-xs leading-snug text-[var(--color-text-muted)] sm:mt-3 sm:pt-3 sm:text-sm sm:leading-relaxed"
           >
             សូមអរគុណចំពោះការគាំទ្រ CineMax ❤️ ទឹកចិត្តរបស់អ្នកមានន័យខ្លាំងណាស់។
           </p>
