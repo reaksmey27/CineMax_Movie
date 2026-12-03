@@ -21,7 +21,6 @@ const DonationModal = ({ isOpen, onClose }) => {
   const { t } = useLanguage();
   const {
     dialogRef,
-    contentRef,
     closeRef,
     copied,
     message,
@@ -36,6 +35,7 @@ const DonationModal = ({ isOpen, onClose }) => {
   return createPortal(
     <dialog
       ref={dialogRef}
+      id="donation-dialog"
       aria-labelledby="donation-title"
       aria-describedby="donation-description"
       onCancel={(event) => {
@@ -53,19 +53,18 @@ const DonationModal = ({ isOpen, onClose }) => {
         )
           handleClose();
       }}
-      className="donation-dialog fixed inset-0 m-auto max-h-none max-w-none overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      className="donation-dialog fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[min(560px,calc(100vw-1rem))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[min(560px,calc(100vw-2rem))] sm:rounded-3xl"
     >
       <div
-        ref={contentRef}
-        className="w-[min(510px,calc(100vw-2rem-2px))] origin-top-left"
+        className="w-full"
       >
-        <header className="relative border-b border-[var(--color-border)] bg-amber-500/5 px-5 pb-3 pt-4">
+        <header className="relative border-b border-[var(--color-border)] bg-gradient-to-br from-amber-400/10 via-transparent to-orange-500/5 px-4 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-6">
           <button
             ref={closeRef}
             type="button"
             onClick={handleClose}
             aria-label={t("Close donation card")}
-            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)]"
+            className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-transparent text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text)] sm:right-4 sm:top-4"
           >
             <XMarkIcon className="h-5 w-5" />
           </button>
@@ -74,7 +73,7 @@ const DonationModal = ({ isOpen, onClose }) => {
           </div>
           <h2
             id="donation-title"
-            className="pr-8 text-xl font-bold tracking-tight sm:text-2xl"
+            className="pr-10 text-xl font-bold tracking-tight sm:text-2xl"
           >
             {t("Buy me a coffee")}
           </h2>
@@ -88,17 +87,20 @@ const DonationModal = ({ isOpen, onClose }) => {
           </p>
         </header>
 
-        <div className="px-5 py-3">
-          <div className="grid items-start gap-4 sm:grid-cols-[192px_minmax(0,1fr)]">
-            <section aria-label={t("Scan to donate")} className="text-center">
-              <div className="mx-auto w-full max-w-[192px] overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+        <div className="space-y-4 p-4 sm:space-y-5 sm:p-6">
+          <div className="grid items-start gap-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:gap-5">
+            <section
+              aria-label={t("Scan to donate")}
+              className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-3 text-center sm:p-4"
+            >
+              <div className="mx-auto aspect-square w-full max-w-[192px] overflow-hidden rounded-xl bg-white p-2 shadow-sm">
                 <img
                   src={donationQr}
                   alt={t("Donation QR code for {name} at {bank}", {
                     name: PAYMENT_INFO.name,
                     bank: PAYMENT_INFO.bank,
                   })}
-                  className="h-auto w-full"
+                  className="h-full w-full object-contain"
                   decoding="async"
                 />
               </div>
@@ -112,7 +114,7 @@ const DonationModal = ({ isOpen, onClose }) => {
 
             <section
               aria-label={t("Bank transfer details")}
-              className="min-w-0"
+              className="min-w-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-4"
             >
               <div className="flex items-center gap-2">
                 <span
@@ -157,7 +159,7 @@ const DonationModal = ({ isOpen, onClose }) => {
           <a
             href={donationQr}
             download="cinemax-donation-qr.png"
-            className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-orange-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/15 transition hover:brightness-105 focus-visible:outline-offset-4"
           >
             <ArrowDownTrayIcon className="h-5 w-5" aria-hidden="true" />{" "}
             {t("Save QR code")}
@@ -165,13 +167,13 @@ const DonationModal = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={handleClose}
-            className="mt-2 flex min-h-11 w-full items-center justify-center rounded-xl text-sm font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-1)] hover:text-[var(--color-text)]"
+            className="flex min-h-11 w-full items-center justify-center rounded-xl text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-1)] hover:text-[var(--color-text)]"
           >
             {t("Maybe later")}
           </button>
           <p
             lang="km"
-            className="mt-3 border-t border-[var(--color-border)] pt-3 text-center text-sm leading-relaxed text-[var(--color-text-muted)]"
+            className="border-t border-[var(--color-border)] pt-4 text-center text-sm leading-relaxed text-[var(--color-text-muted)]"
           >
             សូមអរគុណចំពោះការគាំទ្រ CineMax ❤️ ទឹកចិត្តរបស់អ្នកមានន័យខ្លាំងណាស់។
           </p>
