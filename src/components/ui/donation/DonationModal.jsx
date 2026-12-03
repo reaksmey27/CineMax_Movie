@@ -53,10 +53,10 @@ const DonationModal = ({ isOpen, onClose }) => {
         )
           handleClose();
       }}
-      className="donation-dialog fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[min(510px,calc(100vw-2rem-2px))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)]"
+      className="donation-dialog fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[min(510px,calc(100vw-2.5rem))] max-w-none overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-0 text-[var(--color-text)] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[min(510px,calc(100vw-2rem-2px))]"
     >
       <div className="w-full">
-        <header className="relative border-b border-[var(--color-border)] bg-amber-500/5 px-5 pb-3 pt-4">
+        <header className="relative border-b border-[var(--color-border)] bg-amber-500/5 px-4 pb-3 pt-3 sm:px-5 sm:pt-4">
           <button
             ref={closeRef}
             type="button"
@@ -71,13 +71,13 @@ const DonationModal = ({ isOpen, onClose }) => {
           </div>
           <h2
             id="donation-title"
-            className="pr-10 text-xl font-bold tracking-tight sm:text-2xl"
+            className="pr-10 text-lg font-bold tracking-tight sm:text-2xl"
           >
             {t("Buy me a coffee")}
           </h2>
           <p
             id="donation-description"
-            className="mt-2 max-w-lg text-sm leading-relaxed text-[var(--color-text-muted)]"
+            className="mt-1.5 max-w-lg text-sm leading-relaxed text-[var(--color-text-muted)] sm:mt-2"
           >
             {t(
               "Enjoying CineMax? Your support helps me keep building and improving it. Every coffee is appreciated.",
@@ -85,10 +85,10 @@ const DonationModal = ({ isOpen, onClose }) => {
           </p>
         </header>
 
-        <div className="px-5 py-3">
-          <div className="grid items-start gap-4 sm:grid-cols-[192px_minmax(0,1fr)]">
+        <div className="px-4 py-3 sm:px-5">
+          <div className="grid items-start gap-3 sm:grid-cols-[192px_minmax(0,1fr)] sm:gap-4">
             <section aria-label={t("Scan to donate")} className="text-center">
-              <div className="mx-auto w-full max-w-[192px] overflow-hidden rounded-xl bg-white p-2 shadow-sm">
+              <div className="mx-auto w-full max-w-[150px] overflow-hidden rounded-xl bg-white p-2 shadow-sm sm:max-w-[192px]">
                 <img
                   src={donationQr}
                   alt={t("Donation QR code for {name} at {bank}", {
