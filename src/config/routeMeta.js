@@ -3,13 +3,13 @@
 import { SEO_GENRES, SEO_GENRE_BY_SLUG } from "./seoGenres.js";
 
 export const DEFAULT_TITLE =
-  "CineMax Movies | Discover Trending, Upcoming, and Favorite Films";
+  "CineMax Movies | Trending Films, New Releases & Movie Search";
 
 export const DEFAULT_DESCRIPTION =
-  "CineMax helps you discover trending movies, explore upcoming releases, browse by genre, save favorites, and build a personal watchlist in one cinematic experience.";
+  "Discover trending movies, new releases, popular films, ratings, and trailers on CineMax. Browse by genre and build a personal movie watchlist.";
 
 export const DEFAULT_KEYWORDS =
-  "movie discovery, movies, trending movies, upcoming movies, movie catalog, film search, movie watchlist";
+  "movie discovery, trending movies, upcoming movies, movie catalog, film search, movie watchlist";
 
 export const MOVIE_DETAIL_TITLE =
   "Movie Details | Watch Trailers and Explore Films on CineMax";
@@ -196,11 +196,47 @@ export const getPageMeta = (pathname, search = "") => {
   if (path === "/")
     meta.structuredData = {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: "CineMax",
-      alternateName: "CineMax Movies",
-      url: `${SITE_URL}/`,
-      description: DEFAULT_DESCRIPTION,
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "CineMax",
+          alternateName: "CineMax Movies",
+          url: `${SITE_URL}/`,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/images/logo-mark.png`,
+          },
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "CineMax Movies",
+          alternateName: "CineMax",
+          url: `${SITE_URL}/`,
+          description: DEFAULT_DESCRIPTION,
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+      ],
+    };
+  if (genre)
+    meta.structuredData = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: `${genre.name} Movies`,
+          item: `${SITE_URL}/genre/${genre.slug}`,
+        },
+      ],
     };
   return meta;
 };
