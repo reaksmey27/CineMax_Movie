@@ -1,4 +1,8 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ArrowsPointingInIcon,
+  ArrowsPointingOutIcon,
+} from "@heroicons/react/24/outline";
 import PlaybackReport from "./PlaybackReport";
 import usePlaybackHistory from "../../../../hooks/movies/usePlaybackHistory";
 import { useLanguage } from "../../../../context/LanguageContext";
@@ -38,6 +42,9 @@ const MoviePlayer = ({
 }) => {
   const { t } = useLanguage();
   const iframeRef = useRef(null);
+  const playerShellRef = useRef(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState(false);
   const { initialPosition, persist, saveError, retrySave } = usePlaybackHistory(
     movie,
     currentServer,
@@ -69,6 +76,32 @@ const MoviePlayer = ({
     ...resolveTracks(currentServer?.subtitleTracks, movie),
   ];
   const hasDirectVideo = Boolean(activeVideoUrl);
+
+  useEffect(() => {
+    const syncFullscreenState = () =>
+      setIsFullscreen(document.fullscreenElement === playerShellRef.current);
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    return () =>
+      document.removeEventListener("fullscreenchange", syncFullscreenState);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    const playerShell = playerShellRef.current;
+    if (!playerShell) return;
+
+    try {
+      setFullscreenError(false);
+      if (document.fullscreenElement === playerShell) {
+        await document.exitFullscreen();
+      } else if (playerShell.requestFullscreen) {
+        await playerShell.requestFullscreen();
+      } else {
+        setFullscreenError(true);
+      }
+    } catch {
+      setFullscreenError(true);
+    }
+  };
 
   // ─── Render: server tabs & frame ──────────────────────────────────────────────
 
@@ -140,7 +173,10 @@ const MoviePlayer = ({
           </div>
         </div>
 
-        <div className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl sm:rounded-3xl">
+        <div
+          ref={playerShellRef}
+          className="movie-player-screen relative w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl sm:rounded-3xl"
+        >
           <div className="aspect-video bg-black">
             {hasDirectVideo ? (
               <video
@@ -202,7 +238,28 @@ const MoviePlayer = ({
               <div className="h-3 w-1/3 max-w-32 animate-pulse rounded-full bg-white/5" />
             </div>
           )}
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            aria-pressed={isFullscreen}
+            aria-label={
+              isFullscreen ? t("Minimize player") : t("Expand player")
+            }
+            title={isFullscreen ? t("Minimize player") : t("Expand player")}
+            className="absolute right-3 top-3 z-10 flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/20 bg-black/75 text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {isFullscreen ? (
+              <ArrowsPointingInIcon className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <ArrowsPointingOutIcon className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
+        {fullscreenError && (
+          <p role="status" className="text-center text-sm text-amber-300">
+            {t("Fullscreen is not available for this player.")}
+          </p>
+        )}
 
         <p className="text-center text-sm font-bold text-[var(--color-text-muted)]">
           {hasDirectVideo
