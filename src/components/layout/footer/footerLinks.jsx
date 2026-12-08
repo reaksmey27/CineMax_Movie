@@ -3,6 +3,9 @@ export const EXPLORE_LINKS = [
   { to: "/movies", label: "Movies" },
   { to: "/trending", label: "Trending" },
   { to: "/upcoming", label: "Upcoming" },
+];
+
+export const LIBRARY_LINKS = [
   { to: "/watchlist", label: "Watchlist" },
   { to: "/history", label: "History" },
   { to: "/favorites", label: "Favorites" },

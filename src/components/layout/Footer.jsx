@@ -1,7 +1,10 @@
-import { EXPLORE_LINKS, GENRE_LINKS } from "./footer/footerLinks";
+import {
+  EXPLORE_LINKS,
+  GENRE_LINKS,
+  LIBRARY_LINKS,
+} from "./footer/footerLinks";
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import { FaHeart } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 
 const Footer = () => {
@@ -26,8 +29,8 @@ const Footer = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-7 sm:gap-x-10 lg:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))] lg:gap-x-12">
-          <div className="col-span-2 max-w-sm space-y-3 text-sm leading-6 text-gray-400 lg:col-span-1">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-7 sm:grid-cols-3 sm:gap-x-10 lg:grid-cols-5 lg:gap-x-8">
+          <div className="col-span-2 max-w-sm space-y-3 text-sm leading-6 text-gray-400 sm:col-span-3 lg:col-span-1">
             <p>
               {t(
                 "Your ultimate destination for the latest blockbusters and timeless classics. Explore, discover, and enjoy the world of cinema.",
@@ -61,6 +64,19 @@ const Footer = () => {
             </ul>
           </nav>
 
+          <nav aria-label={t("Your library")} className="text-left text-sm">
+            <h3 className="footer-column-title">{t("Your library")}</h3>
+            <ul className="space-y-1 text-gray-400">
+              {LIBRARY_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className="footer-link">
+                    {t(label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <nav aria-labelledby="footer-genres-heading" className="text-left">
             <h3 id="footer-genres-heading" className="footer-column-title">
               {t("Browse by genre")}
@@ -84,24 +100,9 @@ const Footer = () => {
             </div>
           </nav>
 
-          <nav
-            aria-labelledby="footer-legal-heading"
-            className="text-left text-sm"
-          >
-            <h3 id="footer-legal-heading" className="footer-column-title">
-              {t("Legal & Resources")}
-            </h3>
+          <nav aria-label={t("Resources")} className="text-left text-sm">
+            <h3 className="footer-column-title">{t("Resources")}</h3>
             <ul className="space-y-1 text-gray-400">
-              <li>
-                <Link to="/privacy" className="footer-link">
-                  {t("Privacy Policy")}
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="footer-link">
-                  {t("Terms of Use")}
-                </Link>
-              </li>
               <li>
                 <a
                   href="https://www.themoviedb.org/"
@@ -126,15 +127,22 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row">
+        <div className="mt-2 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 sm:flex-row">
           <p className="text-center text-xs text-gray-500 sm:text-left">
             &copy; {currentYear} CineMax. {t("All rights reserved.")}
           </p>
 
-          <p className="flex items-center gap-1.5 text-center text-xs text-gray-500 sm:text-right">
-            <FaHeart size={10} className="text-red-500" aria-hidden="true" />
-            {t("Built with React, Vite & Firebase")}
-          </p>
+          <nav
+            aria-label={t("Legal")}
+            className="flex items-center gap-5 text-xs text-gray-500"
+          >
+            <Link to="/privacy" className="transition hover:text-purple-300">
+              {t("Privacy Policy")}
+            </Link>
+            <Link to="/terms" className="transition hover:text-purple-300">
+              {t("Terms of Use")}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
