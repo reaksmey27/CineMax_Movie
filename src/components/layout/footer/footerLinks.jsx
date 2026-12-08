@@ -30,26 +30,26 @@ export const GENRE_LINKS = [
 
 export const SOCIAL_LINKS = [
   {
-    href: "https://t.me/",
+    href: "https://t.me/Smey_Quality27",
     label: "Telegram",
     brandClass: "border-transparent bg-[#229ED9] text-white hover:bg-[#1687bd]",
     icon: <FaTelegramPlane aria-hidden="true" />,
   },
   {
-    href: "https://www.youtube.com/",
+    href: "https://youtube.com/@smeyquality27?si=wqbY9hgMVClPOeqQ",
     label: "YouTube",
     brandClass: "border-transparent bg-[#FF0033] text-white hover:bg-[#d9002b]",
     icon: <FaYoutube aria-hidden="true" />,
   },
   {
-    href: "https://www.tiktok.com/",
+    href: "https://www.tiktok.com/@smey_quality27",
     label: "TikTok",
     brandClass:
       "border-transparent bg-[#111111] text-white shadow-[2px_0_0_#25f4ee,-2px_0_0_#fe2c55] hover:bg-black",
     icon: <FaTiktok aria-hidden="true" />,
   },
   {
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/share/1DsuUHGMBJ/?mibextid=wwXIfr",
     label: "Facebook",
     brandClass: "border-transparent bg-[#1877F2] text-white hover:bg-[#0e63d4]",
     icon: <FaFacebookF aria-hidden="true" />,
