@@ -3,8 +3,6 @@ import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
-import SiteVisitCount from "./footer/SiteVisitCount";
-import RecentVisitors from "./footer/RecentVisitors";
 
 // ─── Data: nav, genre & social links ──────────────────────────────────────────
 
@@ -54,9 +52,6 @@ const Footer = () => {
                 </a>
               ))}
             </div>
-            <SiteVisitCount />
-            <RecentVisitors />
-
             <p className="text-xs leading-relaxed text-gray-500">
               {t(
                 "This product uses the TMDB API but is not endorsed or certified by TMDB.",

@@ -9,7 +9,7 @@ function Avatar({ photoURL, guest = false }) {
   return (
     <span
       title={t(guest ? "Guest visitor" : "Visitor")}
-      className="grid h-9 w-9 place-items-center overflow-hidden rounded-full border-2 border-[var(--color-bg)] bg-purple-500/15 text-purple-400"
+      className="grid h-8 w-8 place-items-center overflow-hidden rounded-full border-2 border-[var(--color-bg)] bg-purple-500/15 text-purple-400"
     >
       {photoURL && !failed ? (
         <img
@@ -25,7 +25,7 @@ function Avatar({ photoURL, guest = false }) {
           role="img"
           aria-hidden={false}
           aria-label={t(guest ? "Guest visitor" : "Visitor")}
-          className="h-5 w-5"
+          className="h-4 w-4"
         />
       )}
     </span>
@@ -83,7 +83,7 @@ export default function RecentVisitors() {
       <p className="text-xs text-gray-400">{t("Recent visitors")}</p>
       <ul
         aria-label={t("Recent visitors")}
-        className="flex justify-center -space-x-1 md:justify-start"
+        className="flex justify-center -space-x-2 md:justify-start"
       >
         {showGuest && (
           <li>

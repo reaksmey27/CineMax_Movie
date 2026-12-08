@@ -16,6 +16,8 @@ import {
 } from "@heroicons/react/24/outline";
 
 import TrailerModal from "../../../movies/components/trailers/TrailerModal";
+import SiteVisitCount from "../../../../components/layout/footer/SiteVisitCount";
+import RecentVisitors from "../../../../components/layout/footer/RecentVisitors";
 
 import { useFavorites } from "../../../../context/FavoritesContext";
 import { useLanguage } from "../../../../context/LanguageContext";
@@ -102,7 +104,7 @@ const HeroSection = ({ trendingMovies = [] }) => {
       <div
         className={`relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-10 transition-all duration-700 ease-out transform sm:px-6 sm:pb-0 lg:px-24 xl:px-40 ${fade ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"}`}
       >
-        <div className="max-w-3xl">
+        <div className="max-w-3xl xl:max-w-2xl 2xl:max-w-3xl">
           {/* Movie metadata */}
           <div className="mb-4 flex flex-wrap items-center gap-2 sm:mb-5 sm:gap-3">
             <span className="rounded-full border border-purple-300/30 bg-purple-600/90 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white shadow-lg shadow-purple-950/30 sm:text-xs">
@@ -198,6 +200,14 @@ const HeroSection = ({ trendingMovies = [] }) => {
             </div>
           </div>
         </div>
+        <aside
+          aria-label={t("Recent visitors")}
+          className="mt-4 flex w-fit max-w-full flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-slate-950/65 p-3 shadow-xl shadow-black/20 backdrop-blur-xl xl:absolute xl:right-40 xl:top-1/2 xl:mt-0 xl:w-48 xl:-translate-y-1/2 xl:flex-col xl:items-stretch xl:rounded-2xl"
+        >
+          <SiteVisitCount />
+          <div className="hidden h-px bg-white/10 xl:block" />
+          <RecentVisitors />
+        </aside>
       </div>
 
       {/* ── Nav arrows ── */}
