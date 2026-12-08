@@ -1,7 +1,7 @@
 const KEY = "cinemax:website-visit:v2";
-// A visit lasts while the visitor keeps browsing. A break longer than this
-// starts a new visit, the way a repeat view counts again on a video site.
-export const VISIT_TIMEOUT_MS = 30 * 60 * 1000;
+// A visit stays active while the visitor browses. A 90-minute idle break
+// starts a new visit when they return.
+export const VISIT_TIMEOUT_MS = 90 * 60 * 1000;
 
 // Share the pending request across Strict Mode mounts and footer remounts.
 export function createVisitLoader({ record, read, storage, now = Date.now }) {

@@ -20,7 +20,7 @@ test("counts once across concurrent mounts and reads on session reload", async (
   assert.equal(await createVisitLoader(deps)(), 12);
 });
 
-test("keeps one visit while browsing and counts again after a 30 minute break", async () => {
+test("keeps one visit while browsing and counts again after a 90 minute break", async () => {
   let count = 0;
   let time = 1_700_000_000_000;
   const values = new Map();
@@ -34,13 +34,13 @@ test("keeps one visit while browsing and counts again after a 30 minute break", 
     },
   };
   assert.equal(await createVisitLoader(deps)(), 1);
-  time += 29 * 60 * 1000;
+  time += 89 * 60 * 1000;
   assert.equal(await createVisitLoader(deps)(), 1);
   // Browsing again extends the same visit instead of starting a new one.
-  time += 29 * 60 * 1000;
+  time += 89 * 60 * 1000;
   assert.equal(await createVisitLoader(deps)(), 1);
-  // A full 30 minutes without browsing starts a new visit.
-  time += 30 * 60 * 1000;
+  // A full 90 minutes without browsing starts a new visit.
+  time += 90 * 60 * 1000;
   assert.equal(await createVisitLoader(deps)(), 2);
 });
 
