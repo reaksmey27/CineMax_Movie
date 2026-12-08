@@ -197,17 +197,17 @@ const HeroSection = ({ trendingMovies = [] }) => {
                     : t("Favorite")}
                 </span>
               </button>
+
+              <aside
+                aria-label={t("Recent visitors")}
+                className="flex min-h-14 flex-1 flex-wrap items-center justify-center gap-3 rounded-xl border border-white/10 bg-slate-950/55 px-3 py-2 backdrop-blur-xl sm:flex-none"
+              >
+                <SiteVisitCount />
+                <RecentVisitors />
+              </aside>
             </div>
           </div>
         </div>
-        <aside
-          aria-label={t("Recent visitors")}
-          className="mt-4 flex w-fit max-w-full flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-slate-950/65 p-3 shadow-xl shadow-black/20 backdrop-blur-xl xl:absolute xl:right-40 xl:top-1/2 xl:mt-0 xl:w-48 xl:-translate-y-1/2 xl:flex-col xl:items-stretch xl:rounded-2xl"
-        >
-          <SiteVisitCount />
-          <div className="hidden h-px bg-white/10 xl:block" />
-          <RecentVisitors />
-        </aside>
       </div>
 
       {/* ── Nav arrows ── */}
