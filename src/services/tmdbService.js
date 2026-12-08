@@ -75,6 +75,9 @@ export const tmdbService = {
     return await tmdbService.discoverMovies(page, { genreId });
   },
 
+  getCompanyDetails: async (companyId) =>
+    fetchFromTMDB(`/company/${companyId}`, {}, { ttl: LONG_CACHE_TTL }),
+
   getMovieCountries: async (id) => {
     const details = await fetchFromTMDB(
       `/movie/${id}`,

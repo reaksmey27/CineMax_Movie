@@ -2,6 +2,7 @@ import { memo, useState } from "react";
 import HeroSection from "./components/hero/HeroSection";
 import HeroSkeleton from "./components/hero/HeroSkeleton";
 import MovieSlider from "./components/listing/MovieSlider";
+import StudioPicker from "./components/listing/StudioPicker";
 import MovieSliderSkeleton from "../../components/ui/loading/MovieSliderSkeleton";
 import { useLanguage } from "../../context/LanguageContext";
 import useHomeMovies from "../../hooks/movies/useHomeMovies";
@@ -91,6 +92,8 @@ const HomePage = () => {
           )}
         </div>
       )}
+
+      <StudioPicker />
 
       <div className="relative z-30 mt-8 space-y-10 pb-14 sm:mt-16 sm:space-y-14 sm:pb-20">
         {(showAllGenres ? ROWS : ROWS.slice(0, 6)).map(
