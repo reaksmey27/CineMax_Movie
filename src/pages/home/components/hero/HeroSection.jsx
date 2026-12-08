@@ -200,10 +200,14 @@ const HeroSection = ({ trendingMovies = [] }) => {
 
               <aside
                 aria-label={t("Recent visitors")}
-                className="flex min-h-14 flex-1 flex-wrap items-center justify-center gap-3 rounded-xl border border-white/10 bg-slate-950/55 px-3 py-2 backdrop-blur-xl sm:flex-none"
+                className="flex min-h-14 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-white/10 bg-slate-950/55 px-3 py-2 backdrop-blur-xl sm:w-fit"
               >
-                <SiteVisitCount />
-                <RecentVisitors />
+                <SiteVisitCount compact />
+                <span
+                  aria-hidden="true"
+                  className="h-6 w-px shrink-0 bg-white/15"
+                />
+                <RecentVisitors compact />
               </aside>
             </div>
           </div>
