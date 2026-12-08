@@ -586,23 +586,10 @@ html.theme-light
 }
 
 .footer-column-title {
-  position: relative;
   margin-bottom: 0.75rem;
   color: #f8fafc;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.footer-column-title::after {
-  display: block;
-  width: 1.75rem;
-  height: 2px;
-  margin: 0.55rem auto 0;
-  border-radius: 9999px;
-  background: #a855f7;
-  content: "";
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .footer-link {
@@ -615,12 +602,6 @@ html.theme-light
 
 .footer-link:hover {
   color: #d8b4fe;
-}
-
-@media (min-width: 768px) {
-  .footer-column-title::after {
-    margin-left: 0;
-  }
 }
 
 .trailer-dialog {
