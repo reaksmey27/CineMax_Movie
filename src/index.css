@@ -28,6 +28,18 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
+.studio-logo-plate {
+  display: flex;
+  width: 90%;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: #fff;
+  padding: 4px 8px;
+}
+
 @keyframes studio-marquee-scroll {
   to {
     transform: translateX(-50%);
@@ -38,6 +50,10 @@
   .studio-logo-card {
     height: 58px;
     border-radius: 0.5rem;
+  }
+
+  .studio-logo-plate {
+    height: 36px;
   }
 }
 

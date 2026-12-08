@@ -6,9 +6,18 @@ const STUDIOS = [
   { id: 2, name: "Disney" },
   { id: 3, name: "Pixar" },
   { id: 420, name: "Marvel" },
-  { id: 1, name: "Star Wars" },
+  {
+    id: 1,
+    name: "Star Wars",
+    logoUrl:
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Star_Wars_Logo.svg",
+  },
   { id: 7521, name: "National Geographic" },
-  { id: 213, name: "Netflix" },
+  {
+    id: 213,
+    name: "Netflix",
+    logoUrl: `${IMAGE_BASE_URL}/original/wwemzKWzjKYJFfCeiB57q3r4Bcm.svg`,
+  },
   { id: 9993, name: "DC" },
   { id: 174, name: "Warner Bros." },
   { id: 33, name: "Universal" },
@@ -29,22 +38,24 @@ const StudioLogoGroup = ({
   >
     {STUDIOS.map((studio) => {
       const logoPath = studioDetails[studio.id]?.logo_path;
-      const logoUrl =
-        logoPath && !failedLogos.has(studio.id)
-          ? `${IMAGE_BASE_URL}/w300${logoPath}`
-          : "";
+      const logoUrl = failedLogos.has(studio.id)
+        ? ""
+        : studio.logoUrl ||
+          (logoPath ? `${IMAGE_BASE_URL}/w300${logoPath}` : "");
 
       return (
         <li key={studio.id} className="studio-logo-card">
           {logoUrl ? (
-            <img
-              src={logoUrl}
-              alt={studio.name}
-              loading="lazy"
-              decoding="async"
-              className="max-h-7 max-w-full object-contain sm:max-h-9"
-              onError={() => onLogoError(studio.id)}
-            />
+            <span className="studio-logo-plate">
+              <img
+                src={logoUrl}
+                alt={studio.name}
+                loading="lazy"
+                decoding="async"
+                className="max-h-7 max-w-full object-contain sm:max-h-9"
+                onError={() => onLogoError(studio.id)}
+              />
+            </span>
           ) : (
             <span className="px-2 text-center text-xs font-extrabold tracking-wide text-white sm:text-base">
               {studio.name}
