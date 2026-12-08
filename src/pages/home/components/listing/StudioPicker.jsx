@@ -25,7 +25,7 @@ const StudioLogoGroup = ({
 }) => (
   <ul
     aria-hidden={isDuplicate}
-    className="studio-marquee-group flex shrink-0 items-center gap-3 pr-3"
+    className="studio-marquee-group flex shrink-0 items-center gap-2 pr-2"
   >
     {STUDIOS.map((studio) => {
       const logoPath = studioDetails[studio.id]?.logo_path;
@@ -42,7 +42,7 @@ const StudioLogoGroup = ({
               alt={studio.name}
               loading="lazy"
               decoding="async"
-              className="max-h-9 max-w-full object-contain sm:max-h-12"
+              className="max-h-7 max-w-full object-contain sm:max-h-9"
               onError={() => onLogoError(studio.id)}
             />
           ) : (
@@ -115,7 +115,7 @@ const StudioPicker = () => {
     <section
       ref={sectionRef}
       aria-label="Movie studios"
-      className="mx-auto mt-4 w-full max-w-[1600px] overflow-hidden px-4 sm:mt-6 sm:px-6 lg:px-24 xl:px-40"
+      className="mt-3 w-full overflow-hidden sm:mt-5"
     >
       <div className="studio-marquee">
         <div className="studio-marquee-track">
