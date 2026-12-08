@@ -93,7 +93,7 @@ export default function RecentVisitors({ compact = false }) {
           </li>
         )}
         {displayedVisitors
-          .slice(0, compact ? (showGuest ? 3 : 4) : showGuest ? 5 : 6)
+          .slice(0, compact ? (showGuest ? 4 : 5) : showGuest ? 5 : 6)
           .map((visitor) => (
             <li key={visitor.id}>
               <Avatar
