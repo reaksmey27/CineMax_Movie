@@ -1,5 +1,3 @@
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-
 export const EXPLORE_LINKS = [
   { to: "/", label: "Home" },
   { to: "/movies", label: "Movies" },
@@ -18,22 +16,4 @@ export const GENRE_LINKS = [
   { to: "/movies?genre=878", label: "Sci-Fi" },
   { to: "/movies?genre=16", label: "Animation" },
   { to: "/movies?genre=18", label: "Drama" },
-];
-
-export const SOCIAL_LINKS = [
-  {
-    href: "https://github.com",
-    label: "GitHub",
-    icon: <FaGithub size={16} aria-hidden="true" />,
-  },
-  {
-    href: "https://linkedin.com",
-    label: "LinkedIn",
-    icon: <FaLinkedin size={16} aria-hidden="true" />,
-  },
-  {
-    href: "https://twitter.com",
-    label: "Twitter",
-    icon: <FaTwitter size={16} aria-hidden="true" />,
-  },
 ];

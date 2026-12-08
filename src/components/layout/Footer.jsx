@@ -1,4 +1,4 @@
-import { EXPLORE_LINKS, GENRE_LINKS, SOCIAL_LINKS } from "./footer/footerLinks";
+import { EXPLORE_LINKS, GENRE_LINKS } from "./footer/footerLinks";
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
@@ -33,21 +33,6 @@ const Footer = () => {
               )}
             </p>
 
-            <div className="flex justify-center gap-2 lg:justify-start">
-              {SOCIAL_LINKS.map(({ href, icon, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  title={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-colors hover:border-purple-400/50 hover:text-white"
-                >
-                  {icon}
-                </a>
-              ))}
-            </div>
             <p className="max-w-sm text-xs leading-relaxed text-gray-500">
               {t(
                 "This product uses the TMDB API but is not endorsed or certified by TMDB.",
