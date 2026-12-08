@@ -585,6 +585,44 @@ html.theme-light
   text-shadow: 0 2px 24px rgba(2, 6, 23, 0.45);
 }
 
+.footer-column-title {
+  position: relative;
+  margin-bottom: 0.75rem;
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-column-title::after {
+  display: block;
+  width: 1.75rem;
+  height: 2px;
+  margin: 0.55rem auto 0;
+  border-radius: 9999px;
+  background: #a855f7;
+  content: "";
+}
+
+.footer-link {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  color: #9ca3af;
+  transition: color 160ms ease;
+}
+
+.footer-link:hover {
+  color: #d8b4fe;
+}
+
+@media (min-width: 768px) {
+  .footer-column-title::after {
+    margin-left: 0;
+  }
+}
+
 .trailer-dialog {
   width: min(calc(100% - 1.5rem), calc((100dvh - 6rem) * 16 / 9));
 }

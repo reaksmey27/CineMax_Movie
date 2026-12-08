@@ -15,10 +15,14 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/5 bg-slate-950">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="space-y-4 text-center md:text-left">
+    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-slate-950">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-purple-500/70 to-transparent"
+      />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.75fr_1.2fr_0.75fr]">
+          <div className="space-y-4 text-center sm:col-span-2 md:text-left xl:col-span-1">
             <img
               src="/images/logo.svg"
               alt={t("CineMax Logo")}
@@ -26,10 +30,10 @@ const Footer = () => {
               loading="lazy"
               decoding="async"
             />
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-purple-300">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-purple-300">
               {t("Discover. Track. Watch.")}
             </p>
-            <p className="text-sm leading-relaxed text-gray-400">
+            <p className="mx-auto max-w-sm text-sm leading-7 text-gray-400 md:mx-0">
               {t(
                 "Your ultimate destination for the latest blockbusters and timeless classics. Explore, discover, and enjoy the world of cinema.",
               )}
@@ -44,7 +48,7 @@ const Footer = () => {
                   rel="noreferrer"
                   aria-label={label}
                   title={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-400 transition hover:border-purple-500/50 hover:text-white"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-400 transition duration-200 hover:-translate-y-0.5 hover:border-purple-400/60 hover:bg-purple-500/10 hover:text-white focus-visible:text-white"
                 >
                   {icon}
                 </a>
@@ -72,11 +76,11 @@ const Footer = () => {
             aria-label={t("Explore")}
             className="text-center text-sm md:text-left"
           >
-            <h3 className="mb-3 font-semibold text-white">{t("Explore")}</h3>
-            <ul className="space-y-2 text-gray-400">
+            <h3 className="footer-column-title">{t("Explore")}</h3>
+            <ul className="space-y-1 text-gray-400">
               {EXPLORE_LINKS.map(({ to, label }) => (
                 <li key={to}>
-                  <Link to={to} className="transition hover:text-purple-400">
+                  <Link to={to} className="footer-link">
                     {t(label)}
                   </Link>
                 </li>
@@ -88,10 +92,7 @@ const Footer = () => {
             aria-labelledby="footer-genres-heading"
             className="text-center md:text-left"
           >
-            <h3
-              id="footer-genres-heading"
-              className="mb-3 font-semibold text-white"
-            >
+            <h3 id="footer-genres-heading" className="footer-column-title">
               {t("Browse by genre")}
             </h3>
             <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
@@ -99,7 +100,7 @@ const Footer = () => {
                 <li key={to}>
                   <Link
                     to={to}
-                    className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-300 transition hover:border-purple-500/50 hover:text-purple-300"
+                    className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-300 transition duration-200 hover:border-purple-400/60 hover:bg-purple-500/10 hover:text-purple-200"
                   >
                     {t(label)}
                   </Link>
@@ -109,7 +110,7 @@ const Footer = () => {
             <div className="mt-3">
               <Link
                 to="/movies"
-                className="text-xs font-semibold text-purple-400 transition hover:text-purple-300"
+                className="mt-1 inline-flex text-xs font-semibold text-purple-300 transition hover:text-white"
               >
                 {t("Browse all movies")} →
               </Link>
@@ -120,23 +121,17 @@ const Footer = () => {
             aria-labelledby="footer-legal-heading"
             className="text-center text-sm md:text-left"
           >
-            <h3
-              id="footer-legal-heading"
-              className="mb-3 font-semibold text-white"
-            >
+            <h3 id="footer-legal-heading" className="footer-column-title">
               {t("Legal & Resources")}
             </h3>
-            <ul className="space-y-2 text-gray-400">
+            <ul className="space-y-1 text-gray-400">
               <li>
-                <Link
-                  to="/privacy"
-                  className="transition hover:text-purple-400"
-                >
+                <Link to="/privacy" className="footer-link">
                   {t("Privacy Policy")}
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="transition hover:text-purple-400">
+                <Link to="/terms" className="footer-link">
                   {t("Terms of Use")}
                 </Link>
               </li>
@@ -145,7 +140,7 @@ const Footer = () => {
                   href="https://www.themoviedb.org/"
                   target="_blank"
                   rel="noreferrer"
-                  className="transition hover:text-purple-400"
+                  className="footer-link"
                 >
                   {t("Movie data by TMDB")}
                 </a>
@@ -155,7 +150,7 @@ const Footer = () => {
                   href="https://developer.themoviedb.org/docs"
                   target="_blank"
                   rel="noreferrer"
-                  className="transition hover:text-purple-400"
+                  className="footer-link"
                 >
                   {t("TMDB API documentation")}
                 </a>
