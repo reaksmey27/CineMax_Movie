@@ -2,10 +2,10 @@ import {
   EXPLORE_LINKS,
   GENRE_LINKS,
   LIBRARY_LINKS,
+  SOCIAL_LINKS,
 } from "./footer/footerLinks";
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import { FaGithub } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 
 const Footer = () => {
@@ -28,16 +28,21 @@ const Footer = () => {
           <p className="text-xs font-semibold tracking-wide text-purple-300">
             {t("Discover. Track. Watch.")}
           </p>
-          <a
-            href="https://github.com/reaksmey27/CineMax_Movie"
-            target="_blank"
-            rel="noreferrer"
-            aria-label={t("CineMax on GitHub")}
-            title={t("CineMax on GitHub")}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-colors hover:border-purple-400/50 hover:text-white"
-          >
-            <FaGithub size={16} aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-2">
+            {SOCIAL_LINKS.map(({ href, icon, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t(`CineMax on ${label}`)}
+                title={label}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-colors hover:border-purple-400/50 hover:bg-purple-500/10 hover:text-white"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-7 sm:grid-cols-3 sm:gap-x-10 lg:grid-cols-5 lg:gap-x-8">

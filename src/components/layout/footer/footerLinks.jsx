@@ -1,3 +1,10 @@
+import {
+  FaFacebookF,
+  FaTelegramPlane,
+  FaTiktok,
+  FaYoutube,
+} from "react-icons/fa";
+
 export const EXPLORE_LINKS = [
   { to: "/", label: "Home" },
   { to: "/movies", label: "Movies" },
@@ -19,4 +26,27 @@ export const GENRE_LINKS = [
   { to: "/movies?genre=878", label: "Sci-Fi" },
   { to: "/movies?genre=16", label: "Animation" },
   { to: "/movies?genre=18", label: "Drama" },
+];
+
+export const SOCIAL_LINKS = [
+  {
+    href: "https://t.me/",
+    label: "Telegram",
+    icon: <FaTelegramPlane aria-hidden="true" />,
+  },
+  {
+    href: "https://www.youtube.com/",
+    label: "YouTube",
+    icon: <FaYoutube aria-hidden="true" />,
+  },
+  {
+    href: "https://www.tiktok.com/",
+    label: "TikTok",
+    icon: <FaTiktok aria-hidden="true" />,
+  },
+  {
+    href: "https://www.facebook.com/",
+    label: "Facebook",
+    icon: <FaFacebookF aria-hidden="true" />,
+  },
 ];
