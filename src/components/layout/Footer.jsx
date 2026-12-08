@@ -4,10 +4,6 @@ import { Link } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 
-// ─── Data: nav, genre & social links ──────────────────────────────────────────
-
-// ─── Footer: brand, links & genres ────────────────────────────────
-
 const Footer = () => {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
@@ -15,25 +11,29 @@ const Footer = () => {
   return (
     <footer className="border-t border-white/10 bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-[1.25fr_repeat(3,minmax(0,1fr))] lg:gap-x-12">
-          <div className="col-span-2 space-y-3 text-center lg:col-span-1 lg:text-left">
+        <div className="flex flex-col items-center justify-between gap-3 border-b border-white/10 pb-5 sm:flex-row">
+          <Link to="/" aria-label={t("Home")} className="shrink-0">
             <img
               src="/images/logo.svg"
               alt={t("CineMax Logo")}
-              className="mx-auto h-10 w-auto sm:h-11 lg:mx-0"
+              className="h-10 w-auto sm:h-11"
               loading="lazy"
               decoding="async"
             />
-            <p className="text-xs font-semibold tracking-wide text-purple-300">
-              {t("Discover. Track. Watch.")}
-            </p>
-            <p className="mx-auto max-w-sm text-sm leading-6 text-gray-400 lg:mx-0">
+          </Link>
+          <p className="text-xs font-semibold tracking-wide text-purple-300">
+            {t("Discover. Track. Watch.")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-7 sm:gap-x-10 lg:grid-cols-[1.2fr_repeat(3,minmax(0,1fr))] lg:gap-x-12">
+          <div className="col-span-2 max-w-sm space-y-3 text-sm leading-6 text-gray-400 lg:col-span-1">
+            <p>
               {t(
                 "Your ultimate destination for the latest blockbusters and timeless classics. Explore, discover, and enjoy the world of cinema.",
               )}
             </p>
-
-            <p className="max-w-sm text-xs leading-relaxed text-gray-500">
+            <p className="text-xs leading-relaxed text-gray-500">
               {t(
                 "This product uses the TMDB API but is not endorsed or certified by TMDB.",
               )}{" "}
