@@ -581,6 +581,10 @@ html.theme-light
   --color-text-subtle: #94a3b8;
 }
 
+.hero-title {
+  text-shadow: 0 2px 24px rgba(2, 6, 23, 0.45);
+}
+
 .trailer-dialog {
   width: min(calc(100% - 1.5rem), calc((100dvh - 6rem) * 16 / 9));
 }

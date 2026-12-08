@@ -102,96 +102,100 @@ const HeroSection = ({ trendingMovies = [] }) => {
       <div
         className={`relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-10 transition-all duration-700 ease-out transform sm:px-6 sm:pb-0 lg:px-24 xl:px-40 ${fade ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"}`}
       >
-        <h2 className="page-heading page-heading--violet page-heading--hero mb-4 sm:mb-6">
-          {movie.title} <br className="hidden sm:block" />
-          <span className="mt-2 block text-base font-bold tracking-tight text-white/60 sm:mt-0 sm:inline sm:text-3xl lg:text-4xl">
-            {movie.subtitle}
-          </span>
-        </h2>
-
-        {/* Badges */}
-        <div className="mb-6 flex flex-wrap items-center gap-2.5 sm:mb-8 sm:gap-4">
-          <span className="rounded-lg bg-purple-600 px-2 py-1 text-xs font-semibold text-white shadow-lg sm:text-sm">
-            {t("Featured")}
-          </span>
-          <div className="flex items-center gap-1 rounded-lg bg-yellow-500 px-2 py-0.5 text-xs font-semibold text-black sm:text-xs">
-            <StarIcon className="h-3 w-3 sm:h-4 sm:w-4" />
-            <span>{movie.rating}</span>
+        <div className="max-w-3xl">
+          {/* Movie metadata */}
+          <div className="mb-4 flex flex-wrap items-center gap-2 sm:mb-5 sm:gap-3">
+            <span className="rounded-full border border-purple-300/30 bg-purple-600/90 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white shadow-lg shadow-purple-950/30 sm:text-xs">
+              {t("Featured")}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-xs font-bold text-white backdrop-blur-md sm:text-sm">
+              <StarIcon className="h-3.5 w-3.5 text-amber-300 sm:h-4 sm:w-4" />
+              {movie.rating}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {movie.genres.slice(0, 2).map((genre) => (
+                <span
+                  key={genre}
+                  className="hero-genre-chip rounded-full border border-white/15 bg-black/30 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur-md sm:text-sm"
+                >
+                  {genre}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {movie.genres.slice(0, 2).map((genre) => (
-              <span
-                key={genre}
-                className="hero-genre-chip rounded-lg border border-white/10 bg-white/5 px-3 py-0.5 text-xs font-semibold text-gray-300 backdrop-blur-md sm:text-sm"
-              >
-                {genre}
+
+          <h2 className="hero-title mb-4 text-3xl font-black leading-[1.08] tracking-tight text-white sm:mb-5 sm:text-5xl lg:text-6xl">
+            {movie.title}
+            {movie.subtitle && (
+              <span className="mt-2 block text-lg font-semibold leading-tight tracking-normal text-white/75 sm:mt-3 sm:text-2xl lg:text-3xl">
+                {movie.subtitle}
               </span>
-            ))}
-          </div>
-        </div>
-
-        <p className="mb-8 max-w-2xl text-sm font-medium leading-relaxed text-gray-300 line-clamp-3 sm:mb-12 sm:text-lg sm:text-gray-400 lg:text-xl">
-          {movie.description}
-        </p>
-
-        {/* Actions */}
-        <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          <Link
-            to={`/movie/${movie.id}`}
-            className="group flex min-h-14 items-center justify-center gap-4 rounded-2xl bg-purple-600 px-6 py-4 text-sm font-semibold text-white shadow-xl shadow-purple-600/20 transition-all hover:bg-purple-500 active:scale-95 sm:px-10 sm:py-5"
-          >
-            <ActionIcon className="h-5 w-5 sm:h-6 sm:w-6 transition-transform group-hover:scale-110" />
-            <span>{upcoming ? t("Upcoming") : t("Watch now")}</span>
-          </Link>
-
-          <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-nowrap sm:items-center sm:gap-4">
-            {movie.trailerKey && (
-              <button
-                onClick={() => setShowTrailer(true)}
-                className="group flex min-h-14 min-w-0 flex-1 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm font-semibold text-white transition-all backdrop-blur-xl hover:bg-white/10 active:scale-95 sm:flex-none sm:gap-4 sm:px-10 sm:py-5"
-              >
-                <div className="rounded-full bg-purple-600/20 p-1.5 sm:p-2">
-                  <PlayIcon className="h-3 w-3 sm:h-4 sm:w-4 text-purple-500 transition-transform group-hover:scale-125" />
-                </div>
-                <span>{t("Trailer")}</span>
-              </button>
             )}
+          </h2>
 
-            <button
-              aria-pressed={isFav}
-              aria-busy={favoritePending}
-              aria-label={
-                favoritePending
-                  ? isFav
-                    ? t("Removing from favorites")
-                    : t("Adding to favorites")
-                  : isFav
-                    ? t("Remove from favorites")
-                    : t("Add to favorites")
-              }
-              disabled={favoritePending}
-              onClick={() => toggleFavorite(movie)}
-              className={`hero-favorite flex min-h-14 flex-1 items-center justify-center gap-3 rounded-2xl border-2 px-4 py-4 font-black transition-all backdrop-blur-xl active:scale-95 sm:flex-none sm:gap-4 sm:px-10 sm:py-5 ${
-                isFav
-                  ? "border-red-500 bg-red-500/20 text-red-500 shadow-lg shadow-red-500/20"
-                  : "border-white/10 bg-white/5 text-white hover:bg-white/10"
-              }`}
+          <p className="mb-7 max-w-2xl text-sm font-medium leading-relaxed text-white/80 line-clamp-3 sm:mb-9 sm:text-lg lg:text-xl">
+            {movie.description}
+          </p>
+
+          {/* Actions */}
+          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Link
+              to={`/movie/${movie.id}`}
+              className="group flex min-h-14 items-center justify-center gap-4 rounded-2xl bg-purple-600 px-6 py-4 text-sm font-semibold text-white shadow-xl shadow-purple-600/20 transition-all hover:bg-purple-500 active:scale-95 sm:px-10 sm:py-5"
             >
-              {favoritePending ? (
-                <ArrowPathIcon className="h-5 w-5 animate-spin sm:h-6 sm:w-6" />
-              ) : isFav ? (
-                <HeartIcon className="h-5 w-5 sm:h-6 sm:w-6" />
-              ) : (
-                <HeartOutline className="h-5 w-5 sm:h-6 sm:w-6" />
+              <ActionIcon className="h-5 w-5 sm:h-6 sm:w-6 transition-transform group-hover:scale-110" />
+              <span>{upcoming ? t("Upcoming") : t("Watch now")}</span>
+            </Link>
+
+            <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-nowrap sm:items-center sm:gap-4">
+              {movie.trailerKey && (
+                <button
+                  onClick={() => setShowTrailer(true)}
+                  className="group flex min-h-14 min-w-0 flex-1 items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm font-semibold text-white transition-all backdrop-blur-xl hover:bg-white/10 active:scale-95 sm:flex-none sm:gap-4 sm:px-10 sm:py-5"
+                >
+                  <div className="rounded-full bg-purple-600/20 p-1.5 sm:p-2">
+                    <PlayIcon className="h-3 w-3 sm:h-4 sm:w-4 text-purple-500 transition-transform group-hover:scale-125" />
+                  </div>
+                  <span>{t("Trailer")}</span>
+                </button>
               )}
-              <span className="text-sm font-semibold">
-                {favoritePending
-                  ? isFav
-                    ? t("Removing...")
-                    : t("Saving...")
-                  : t("Favorite")}
-              </span>
-            </button>
+
+              <button
+                aria-pressed={isFav}
+                aria-busy={favoritePending}
+                aria-label={
+                  favoritePending
+                    ? isFav
+                      ? t("Removing from favorites")
+                      : t("Adding to favorites")
+                    : isFav
+                      ? t("Remove from favorites")
+                      : t("Add to favorites")
+                }
+                disabled={favoritePending}
+                onClick={() => toggleFavorite(movie)}
+                className={`hero-favorite flex min-h-14 flex-1 items-center justify-center gap-3 rounded-2xl border-2 px-4 py-4 font-black transition-all backdrop-blur-xl active:scale-95 sm:flex-none sm:gap-4 sm:px-10 sm:py-5 ${
+                  isFav
+                    ? "border-red-500 bg-red-500/20 text-red-500 shadow-lg shadow-red-500/20"
+                    : "border-white/10 bg-white/5 text-white hover:bg-white/10"
+                }`}
+              >
+                {favoritePending ? (
+                  <ArrowPathIcon className="h-5 w-5 animate-spin sm:h-6 sm:w-6" />
+                ) : isFav ? (
+                  <HeartIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+                ) : (
+                  <HeartOutline className="h-5 w-5 sm:h-6 sm:w-6" />
+                )}
+                <span className="text-sm font-semibold">
+                  {favoritePending
+                    ? isFav
+                      ? t("Removing...")
+                      : t("Saving...")
+                    : t("Favorite")}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
