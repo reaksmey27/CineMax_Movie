@@ -89,13 +89,6 @@ const SECTIONS = [
       "We may update these terms as the app evolves. The date at the top reflects the latest revision; continuing to use CineMax after a change means you accept the updated terms.",
     ],
   },
-  {
-    id: "contact",
-    title: "Contact",
-    body: [
-      "Questions about these terms can be sent through the project's support channels, and we will respond as soon as we can.",
-    ],
-  },
 ];
 
 // ─── TermsPage: rules for using CineMax ───────────────────────────────────────

@@ -96,13 +96,6 @@ const SECTIONS = [
       "We may update this policy as the app evolves. The date at the top of this page reflects the latest revision, and material changes will be highlighted in the app.",
     ],
   },
-  {
-    id: "contact",
-    title: "Contact",
-    body: [
-      "Questions about this policy or your data can be sent through the project's support channels, and we will respond as soon as we can.",
-    ],
-  },
 ];
 
 // ─── PrivacyPage: what we collect and why ─────────────────────────────────────

@@ -105,7 +105,7 @@ export const ROUTE_META = {
   "/terms": {
     title: "Terms of Use | CineMax",
     description:
-      "The terms that apply when you use CineMax, including acceptable use, third-party content, disclaimers, and contact details.",
+      "The terms that apply when you use CineMax, including acceptable use, third-party content, and disclaimers.",
   },
 };
 
