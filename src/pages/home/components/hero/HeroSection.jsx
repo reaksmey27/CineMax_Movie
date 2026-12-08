@@ -130,7 +130,7 @@ const HeroSection = ({ trendingMovies = [] }) => {
           </div>
         </div>
 
-        <p className="mb-8 max-w-2xl text-sm font-medium leading-relaxed text-gray-300 line-clamp-4 sm:mb-12 sm:text-lg sm:line-clamp-5 sm:text-gray-400 lg:text-xl">
+        <p className="mb-8 max-w-2xl text-sm font-medium leading-relaxed text-gray-300 line-clamp-3 sm:mb-12 sm:text-lg sm:text-gray-400 lg:text-xl">
           {movie.description}
         </p>
 
