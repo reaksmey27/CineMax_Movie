@@ -29,7 +29,7 @@ const Footer = () => {
             {t("Discover. Track. Watch.")}
           </p>
           <div className="flex items-center gap-2">
-            {SOCIAL_LINKS.map(({ href, icon, label }) => (
+            {SOCIAL_LINKS.map(({ href, icon, label, brandClass }) => (
               <a
                 key={label}
                 href={href}
@@ -37,7 +37,7 @@ const Footer = () => {
                 rel="noreferrer"
                 aria-label={t(`CineMax on ${label}`)}
                 title={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-gray-400 transition-colors hover:border-purple-400/50 hover:bg-purple-500/10 hover:text-white"
+                className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${brandClass}`}
               >
                 {icon}
               </a>
