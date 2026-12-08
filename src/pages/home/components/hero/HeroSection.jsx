@@ -149,7 +149,7 @@ const HeroSection = ({ trendingMovies = [] }) => {
               <span>{upcoming ? t("Upcoming") : t("Watch now")}</span>
             </Link>
 
-            <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-nowrap sm:items-center sm:gap-4">
+            <div className="flex w-full flex-wrap items-stretch gap-3 sm:w-auto sm:flex-wrap sm:items-center sm:gap-4 lg:flex-nowrap">
               {movie.trailerKey && (
                 <button
                   onClick={() => setShowTrailer(true)}
